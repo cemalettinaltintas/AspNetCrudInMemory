@@ -1,0 +1,32 @@
+﻿@model Product
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h2>Yeni Ürün Ekle</h2>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label>Ürün Adı</label>
+        <input class="form-control" asp-for="Name" />
+    </div>
+    <div class="mb-3">
+        <label>Kategori</label>
+        <select asp-for="CategoryId" class="form-control">
+            <option value="">Seçiniz...</option>
+            @foreach (var item in ViewBag.Categories)
+            {
+                <option value="@item.Id">@item.Name</option>
+            }
+        </select>
+    </div>
+    <div class="mb-3">
+        <label>Fiyat</label>
+        <input class="form-control" asp-for="Price" />
+    </div>
+    <div class="mb-3">
+        <label>Stok</label>
+        <input class="form-control" asp-for="Stock" />
+    </div>
+    <button type="submit" class="btn btn-success">Kaydet</button>
+</form>
